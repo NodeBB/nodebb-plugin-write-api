@@ -162,12 +162,22 @@ module.exports = function(/*middleware*/) {
 		});
 
 	app.delete('/:uid/tokens/:token', apiMiddleware.requireUser, function(req, res) {
-		if (parseInt(req.params.uid, 10) !== req.user.uid) {
+		if (parseInt(req.params.uid, 10) !== parseInt(req.user.uid, 10)) {
 			return errorHandler.respond(401, res);
 		}
 
-		auth.revokeToken(req.params.token, 'user', function(err) {
-			errorHandler.handle(err, res);
+		auth.getTokenOwner(req.params.token, function(err, ownerUid) {
+			if (err) {
+				return errorHandler.handle(err, res);
+			}
+
+			if (!ownerUid || parseInt(ownerUid, 10) !== parseInt(req.params.uid, 10)) {
+				return errorHandler.respond(404, res);
+			}
+
+			auth.revokeToken(req.params.token, 'user', function(err) {
+				errorHandler.handle(err, res);
+			});
 		});
 	});
 
