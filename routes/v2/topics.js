@@ -61,7 +61,6 @@ module.exports = function () {
 				content: req.body.content,
 				options: {},
 			};
-			console.log(payload);
 
 			// Maybe a "set if available" utils method may come in handy
 			if (req.body.handle) { payload.handle = req.body.handle; }
