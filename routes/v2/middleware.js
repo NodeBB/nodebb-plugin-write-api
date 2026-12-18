@@ -146,7 +146,7 @@ Middleware.requireUser = async function (req, res, next) {
 				req.login({ uid: parseInt(uid, 10) }, function (err) {
 					if (err) { return errorHandler.respond(500, res); }
 
-					req.uid = user.uid;
+					req.uid = parseInt(uid, 10);
 					req.loggedIn = req.uid > 0;
 					next();
 				});
