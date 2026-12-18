@@ -219,6 +219,7 @@ Middleware.validateGroup = function(req, res, next) {
 Middleware.requireGroupOwner = function(req, res, next) {
 	if (!req.user || !req.user.uid) {
 		errorHandler.respond(401, res);
+		return;
 	}
 
 	async.parallel({
